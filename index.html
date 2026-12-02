@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenkompetenz im Arbeitsalltag – Interaktiver OnePager</title>
+    <style>
+:root{--bg-dark:#0f172a;--card-dark:#1e293b;--border-dark:#334155;--text-dark:#f8fafc;--muted-dark:#94a3b8;--bg-light:#f8fafc;--card-light:#ffffff;--border-light:#e2e8f0;--text-light:#0f172a;--muted-light:#475569;--accent:#3b82f6;--accent-hover:#2563eb;--accent-soft:rgba(59,130,246,0.15);--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--sidebar-width:270px;--transition-speed:0.35s;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;height:100vh;width:100vw;overflow:hidden;display:flex;transition:background-color var(--transition-speed) ease,color var(--transition-speed) ease;}
+body.theme-dark{background-color:var(--bg-dark);color:var(--text-dark);}
+body.theme-light{background-color:var(--bg-light);color:var(--text-light);}
+aside.sidebar{width:var(--sidebar-width);height:100vh;padding:1.75rem 1.25rem;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid;transition:border-color var(--transition-speed) ease,background-color var(--transition-speed) ease;flex-shrink:0;z-index:10;}
+body.theme-dark aside.sidebar{background-color:#0b1120;border-color:var(--border-dark);}
+body.theme-light aside.sidebar{background-color:#f1f5f9;border-color:var(--border-light);}
+.brand{margin-bottom:1.5rem;}
+.brand-tag{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;color:var(--accent);display:block;margin-bottom:0.35rem;}
+.brand h1{font-size:1.15rem;line-height:1.3;font-weight:700;}
+nav.nav-menu{display:flex;flex-direction:column;gap:0.45rem;flex:1;}
+.nav-btn{display:flex;align-items:center;gap:0.75rem;width:100%;text-align:left;padding:0.75rem 0.9rem;border-radius:10px;border:1px solid transparent;background:transparent;cursor:pointer;font-size:0.9rem;font-weight:500;transition:all 0.2s ease;}
+body.theme-dark .nav-btn{color:var(--muted-dark);}
+body.theme-light .nav-btn{color:var(--muted-light);}
+body.theme-dark .nav-btn:hover{background-color:rgba(255,255,255,0.05);color:var(--text-dark);}
+body.theme-light .nav-btn:hover{background-color:rgba(0,0,0,0.04);color:var(--text-light);}
+.nav-btn.active{background-color:var(--accent) !important;color:#ffffff !important;font-weight:600;box-shadow:0 4px 12px rgba(59,130,246,0.3);}
+.nav-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;font-size:0.78rem;font-weight:700;background:rgba(148,163,184,0.2);flex-shrink:0;}
+.nav-btn.active .nav-num{background:rgba(255,255,255,0.22);color:#ffffff;}
+.sidebar-footer{font-size:0.78rem;line-height:1.4;padding-top:1rem;border-top:1px solid;}
+body.theme-dark .sidebar-footer{color:var(--muted-dark);border-color:var(--border-dark);}
+body.theme-light .sidebar-footer{color:var(--muted-light);border-color:var(--border-light);}
+.kbd-hint{display:inline-block;padding:0.1rem 0.4rem;border-radius:4px;font-size:0.7rem;font-family:monospace;border:1px solid currentColor;opacity:0.8;}
+main.viewport{flex:1;height:100vh;padding:2rem 2.75rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+section.slide{display:none;width:100%;max-width:1120px;margin:0 auto;height:100%;flex-direction:column;justify-content:center;animation:fadeIn 0.4s ease forwards;}
+section.slide.active{display:flex;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+.section-eyebrow{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);margin-bottom:0.4rem;}
+.section-title{font-size:2rem;font-weight:800;line-height:1.15;margin-bottom:0.5rem;}
+.section-subtitle{font-size:1rem;line-height:1.45;max-width:780px;margin-bottom:1.5rem;}
+body.theme-dark .section-subtitle{color:var(--muted-dark);}
+body.theme-light .section-subtitle{color:var(--muted-light);}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.card{border-radius:14px;padding:1.35rem;border:1px solid;transition:transform 0.2s ease,border-color 0.2s ease;}
+body.theme-dark .card{background-color:var(--card-dark);border-color:var(--border-dark);}
+body.theme-light .card{background-color:var(--card-light);border-color:var(--border-light);box-shadow:0 4px 15px rgba(15,23,42,0.04);}
+.card h3{font-size:1.05rem;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem;}
+.card p,.card li{font-size:0.9rem;line-height:1.45;}
+body.theme-dark .card p,body.theme-dark .card li{color:var(--muted-dark);}
+body.theme-light .card p,body.theme-light .card li{color:var(--muted-light);}
+.card ul{padding-left:1.15rem;margin-top:0.4rem;}
+.card li{margin-bottom:0.3rem;}
+.hero-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem;margin-bottom:1.25rem;}
+.stat-box{padding:1.25rem;border-radius:14px;background:linear-gradient(135deg,rgba(59,130,246,0.16),rgba(30,41,59,0.9));border:1px solid rgba(59,130,246,0.35);}
+.stat-num{font-size:1.85rem;font-weight:800;color:#60a5fa;margin-bottom:0.25rem;}
+.stat-label{font-size:0.86rem;color:var(--text-dark);line-height:1.35;}
+.quote-banner{padding:1.1rem 1.4rem;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;background:rgba(59,130,246,0.08);font-size:0.95rem;line-height:1.45;}
+.pillar-badge{display:inline-block;font-size:0.72rem;font-weight:700;padding:0.2rem 0.55rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-bottom:0.5rem;}
+.role-bar{margin-top:1.1rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.role-pill{padding:0.9rem 1.1rem;border-radius:12px;background:#eef2ff;border:1px solid #c7d2fe;}
+.role-pill strong{display:block;font-size:0.9rem;color:#1e3a8a;margin-bottom:0.2rem;}
+.role-pill span{font-size:0.83rem;color:#334155;line-height:1.35;display:block;}
+.pipeline-wrapper{background:var(--card-light);border:1px solid var(--border-light);border-radius:16px;padding:1.5rem;box-shadow:0 8px 24px rgba(15,23,42,0.05);}
+.pipeline-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0.85rem;margin-bottom:1.5rem;padding-top:0.5rem;}
+.pipeline-line{position:absolute;top:34px;left:10%;right:10%;height:4px;background:#e2e8f0;z-index:1;border-radius:4px;}
+.pipeline-packet{position:absolute;top:28px;left:10%;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(59,130,246,0.25);z-index:3;transform:translateX(-50%);opacity:0;}
+.pipe-node{position:relative;z-index:2;text-align:center;cursor:pointer;}
+.pipe-icon{width:52px;height:52px;margin:0 auto 0.55rem;border-radius:50%;background:#ffffff;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#475569;transition:all 0.3s ease;}
+.pipe-node.active .pipe-icon{border-color:var(--accent);background:var(--accent);color:#ffffff;transform:scale(1.1);box-shadow:0 6px 16px rgba(59,130,246,0.35);}
+.pipe-node.done .pipe-icon{border-color:var(--success);background:#ecfdf5;color:var(--success);}
+.pipe-title{font-size:0.86rem;font-weight:700;color:var(--text-light);margin-bottom:0.15rem;}
+.pipe-sub{font-size:0.76rem;color:var(--muted-light);}
+.pipeline-monitor{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:1.15rem 1.35rem;display:flex;flex-direction:column;gap:1rem;}
+.monitor-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-bottom:0.85rem;border-bottom:1px solid #e2e8f0;}
+.controls-group{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:#ffffff;border:none;padding:0.55rem 1.1rem;border-radius:8px;font-weight:600;font-size:0.86rem;cursor:pointer;transition:background 0.2s ease;}
+.btn-primary:hover{background:var(--accent-hover);}
+.btn-secondary{background:#e2e8f0;color:#1e293b;border:none;padding:0.55rem 0.95rem;border-radius:8px;font-weight:600;font-size:0.86rem;cursor:pointer;}
+.speed-control{display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;font-weight:600;color:var(--muted-light);background:#ffffff;padding:0.4rem 0.8rem;border-radius:8px;border:1px solid #cbd5e1;}
+.speed-control input[type="range"]{width:110px;accent-color:var(--accent);cursor:pointer;}
+.monitor-body{display:grid;grid-template-columns:1.4fr 1fr;gap:1.25rem;align-items:center;}
+.monitor-step-title{font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:0.3rem;}
+.monitor-step-desc{font-size:0.9rem;color:var(--text-light);line-height:1.45;}
+.monitor-pitfall{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:0.8rem 1rem;font-size:0.83rem;color:#92400e;line-height:1.4;}
+.demo-card{background:var(--card-dark);border:1px solid var(--border-dark);border-radius:14px;padding:1.2rem;display:flex;flex-direction:column;justify-content:space-between;}
+.demo-header{margin-bottom:0.75rem;}
+.demo-header h3{font-size:1.02rem;color:#f8fafc;margin-bottom:0.25rem;}
+.demo-header p{font-size:0.83rem;color:var(--muted-dark);line-height:1.35;}
+.demo-canvas-box{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:0.75rem;margin-bottom:0.75rem;}
+.demo-controls{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;}
+.toggle-btn{background:#334155;color:#f8fafc;border:1px solid #475569;padding:0.45rem 0.85rem;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.toggle-btn.active{background:var(--accent);border-color:var(--accent);}
+.demo-insight{font-size:0.82rem;line-height:1.35;padding:0.6rem 0.8rem;border-radius:8px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.3);color:#e2e8f0;margin-top:0.65rem;}
+.metric-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-top:0.6rem;text-align:center;}
+.metric-mini{background:#1e293b;padding:0.45rem;border-radius:8px;border:1px solid #334155;}
+.metric-mini strong{display:block;font-size:0.95rem;color:#60a5fa;}
+.metric-mini span{font-size:0.7rem;color:var(--muted-dark);}
+.compact-usecases{display:grid;grid-template-columns:repeat(3,1fr);gap:0.9rem;margin-bottom:1.15rem;}
+.usecase-mini{background:var(--card-light);border:1px solid var(--border-light);border-radius:12px;padding:0.9rem 1rem;}
+.usecase-mini h4{font-size:0.92rem;color:var(--text-light);margin-bottom:0.25rem;}
+.usecase-mini p{font-size:0.82rem;color:var(--muted-light);line-height:1.35;}
+.quiz-container{background:#ffffff;border:1px solid #cbd5e1;border-radius:14px;padding:1.15rem 1.35rem;box-shadow:0 6px 20px rgba(15,23,42,0.05);}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;}
+.quiz-header h3{font-size:1rem;color:var(--text-light);}
+.quiz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.15rem;}
+.quiz-q-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:0.9rem;}
+.quiz-q-title{font-size:0.88rem;font-weight:700;color:var(--text-light);margin-bottom:0.6rem;line-height:1.35;}
+.quiz-options{display:flex;flex-direction:column;gap:0.4rem;}
+.quiz-opt{text-align:left;padding:0.5rem 0.75rem;border-radius:8px;border:1px solid #cbd5e1;background:#ffffff;font-size:0.82rem;color:#1e293b;cursor:pointer;transition:all 0.2s;}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);background:#eff6ff;}
+.quiz-opt.correct{background:#dcfce7 !important;border-color:#16a34a !important;color:#14532d !important;font-weight:600;}
+.quiz-opt.wrong{background:#fee2e2 !important;border-color:#dc2626 !important;color:#7f1d1d !important;}
+.quiz-feedback{margin-top:0.55rem;font-size:0.8rem;line-height:1.35;min-height:2.2em;font-weight:500;}
+@media (max-width:980px){body{flex-direction:column;overflow-y:auto;height:auto;}
+aside.sidebar{width:100%;height:auto;flex-direction:row;align-items:center;padding:0.75rem 1rem;overflow-x:auto;}
+.brand,.sidebar-footer{display:none;}
+nav.nav-menu{flex-direction:row;}
+main.viewport{height:auto;min-height:calc(100vh - 64px);padding:1.5rem;}
+.grid-2,.grid-3,.grid-4,.hero-stat-row,.role-bar,.quiz-grid,.compact-usecases,.monitor-body{grid-template-columns:1fr;}
+}
+.src-note{margin-top:0.9rem;font-size:0.74rem;line-height:1.4;opacity:0.75;}
+.stat-num.big{font-size:2.3rem;}
+.question-banner{margin-top:0.2rem;padding:1.1rem 1.4rem;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;background:rgba(59,130,246,0.08);font-size:1rem;line-height:1.5;}
+.question-banner small{display:block;margin-top:0.5rem;font-size:0.82rem;opacity:0.85;}
+.card .example{margin-top:0.7rem;padding:0.55rem 0.7rem;border-radius:8px;font-size:0.8rem;line-height:1.35;background:var(--accent-soft);color:#1e3a8a;}
+.card .example strong{display:block;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.15rem;}
+.law-compare{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.6rem;}
+.law-box{padding:0.55rem 0.65rem;border-radius:8px;font-size:0.8rem;line-height:1.35;border:1px solid var(--border-dark);color:var(--muted-dark);}
+.law-box strong{display:block;color:var(--text-dark);font-size:0.78rem;margin-bottom:0.15rem;}
+.result-card{background:var(--card-light);border:1px solid var(--border-light);border-radius:14px;padding:1.2rem 1.35rem;box-shadow:0 4px 15px rgba(15,23,42,0.04);}
+.result-card h3{font-size:1rem;color:var(--text-light);margin-bottom:0.2rem;}
+.result-card .result-sub{font-size:0.8rem;color:var(--muted-light);margin-bottom:0.9rem;}
+.bar-row{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:0.7rem;margin-bottom:0.55rem;font-size:0.82rem;color:var(--text-light);}
+.bar-track{height:14px;border-radius:7px;background:#eef2f7;overflow:hidden;}
+.bar-fill{height:100%;width:0;border-radius:7px;background:var(--accent);transition:width 0.8s ease;}
+.bar-value{text-align:right;font-weight:700;color:var(--text-light);}
+.bar-value.pending{font-weight:500;color:#94a3b8;font-style:italic;}
+.pending-note{margin-top:1rem;padding:0.75rem 1rem;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:0.83rem;line-height:1.4;}
+.chat-bubble{background:#1e293b;border:1px solid #334155;border-radius:12px 12px 12px 2px;padding:0.8rem 0.95rem;font-size:0.86rem;line-height:1.45;color:#e2e8f0;margin-bottom:0.7rem;}
+.chat-bubble .chat-label{display:block;font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#60a5fa;margin-bottom:0.3rem;}
+.chat-source{display:inline-block;margin-top:0.35rem;font-size:0.78rem;color:#94a3b8;text-decoration:underline dotted;}
+.chat-source.flagged{color:#fca5a5;text-decoration:line-through;}
+.btn-row{display:flex;gap:0.6rem;flex-wrap:wrap;}
+.toggle-btn.warn.active{background:var(--danger);border-color:var(--danger);}
+.compact-usecases.five{grid-template-columns:repeat(5,1fr);gap:0.7rem;}
+.usecase-mini .rec-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:0.75rem;font-weight:800;margin-bottom:0.35rem;}
+@media (max-width:980px){.compact-usecases.five,.law-compare{grid-template-columns:1fr;}
+.bar-row{grid-template-columns:110px 1fr 60px;}
+}
+</style>
+</head>
+<body class="theme-dark">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div>
+            <div class="brand">
+                <span class="brand-tag">Referat & Hausarbeit · RH Köln</span>
+                <h1>Datenkompetenz im Arbeitsalltag</h1>
+            </div>
+            <nav class="nav-menu" aria-label="Kapitelnavigation">
+                <button class="nav-btn active" data-target="sec-1" data-theme="dark">
+                    <span class="nav-num">1</span>
+                    <span>Problem & Forschungsfrage</span>
+                </button>
+                <button class="nav-btn" data-target="sec-2" data-theme="light">
+                    <span class="nav-num">2</span>
+                    <span>Vier Dimensionen</span>
+                </button>
+                <button class="nav-btn" data-target="sec-3" data-theme="dark">
+                    <span class="nav-num">3</span>
+                    <span>KI, Schulungen & Datenschutz</span>
+                </button>
+                <button class="nav-btn" data-target="sec-4" data-theme="light">
+                    <span class="nav-num">4</span>
+                    <span>Vorgehen der Untersuchung</span>
+                </button>
+                <button class="nav-btn" data-target="sec-5" data-theme="light">
+                    <span class="nav-num">5</span>
+                    <span>Ergebnisse</span>
+                </button>
+                <button class="nav-btn" data-target="sec-6" data-theme="dark">
+                    <span class="nav-num">6</span>
+                    <span>Praxis-Demos</span>
+                </button>
+                <button class="nav-btn" data-target="sec-7" data-theme="light">
+                    <span class="nav-num">7</span>
+                    <span>Empfehlungen & Quiz</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            Steuerung per Klick oder Pfeiltasten <span class="kbd-hint">↑</span> <span class="kbd-hint">↓</span><br>
+            Marketing und Medienmanagement · WS 2026/27
+        </div>
+    </aside>
+
+    <!-- Main Viewport (100vh) -->
+    <main class="viewport">
+
+        <!-- SECTION 1: Problem & Forschungsfrage (Dark) -->
+        <section id="sec-1" class="slide active">
+            <div class="section-eyebrow">01 / Einleitung</div>
+            <h2 class="section-title">Alle arbeiten mit Daten – aber wie viele können es wirklich?</h2>
+            <p class="section-subtitle">
+                Mitarbeitende werten Kennzahlen aus, pflegen Kundendaten und nutzen zunehmend KI-Werkzeuge. Viele fühlen sich darauf jedoch nicht vorbereitet – besonders beim Umgang mit KI.
+            </p>
+
+            <div class="hero-stat-row">
+                <div class="stat-box">
+                    <div class="stat-num big">1 von 5</div>
+                    <div class="stat-label">Beschäftigten fühlt sich für die zunehmend datenorientierte Arbeit gewappnet.</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num big">27 %</div>
+                    <div class="stat-label">haben bislang eine Schulung mit praktischen Übungen erhalten.</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num big">21 %</div>
+                    <div class="stat-label">sehen sich von ihrem Arbeitgeber angemessen auf die Datenorientierung vorbereitet.</div>
+                </div>
+            </div>
+
+            <div class="question-banner">
+                <strong>Forschungsfrage:</strong> Inwieweit verfügen Mitarbeitende über die Datenkompetenz, die ihr Arbeitsalltag verlangt, und was zeigen die Ergebnisse betrieblicher Pflichtschulungen darüber?
+                <small>Untersuchungsgegenstand: die verpflichtenden UWeb-Schulungen im eigenen Unternehmen – bisher nur ein Nachweis, aber auch eine Quelle für Wissenslücken.</small>
+            </div>
+
+            <p class="src-note">Quelle der Zahlen: o. V. (2022), S. 7 – internationale Befragung im Auftrag des Softwareanbieters Qlik.</p>
+        </section>
+
+        <!-- SECTION 2: Vier Dimensionen (Light) -->
+        <section id="sec-2" class="slide">
+            <div class="section-eyebrow">02 / Grundlagen</div>
+            <h2 class="section-title">Vier Dimensionen der Datenkompetenz</h2>
+            <p class="section-subtitle">
+                Data Literacy ist die Fähigkeit, Daten auf kritische Art und Weise zu sammeln, zu managen, zu bewerten und anzuwenden. Jede Frage der UWeb-Schulungen lässt sich einer dieser vier Dimensionen zuordnen.
+            </p>
+
+            <div class="grid-4">
+                <div class="card">
+                    <span class="pillar-badge">Dimension 1</span>
+                    <h3>Finden & bewerten</h3>
+                    <p>Quellen erkennen und ihre Verlässlichkeit prüfen.</p>
+                    <div class="example"><strong>Schulungsfrage</strong>Eine Phishing-Mail an Absender und Linkziel erkennen</div>
+                </div>
+                <div class="card">
+                    <span class="pillar-badge">Dimension 2</span>
+                    <h3>Analysieren</h3>
+                    <p>Daten aufbereiten, bereinigen und auswerten.</p>
+                    <div class="example"><strong>Schulungsfrage</strong>Fehler oder doppelte Einträge in einer Liste erkennen</div>
+                </div>
+                <div class="card">
+                    <span class="pillar-badge">Dimension 3</span>
+                    <h3>Interpretieren</h3>
+                    <p>Ergebnisse im Kontext deuten und kritisch hinterfragen.</p>
+                    <div class="example"><strong>Schulungsfrage</strong>Eine KI-Antwort prüfen, statt sie ungeprüft zu übernehmen</div>
+                </div>
+                <div class="card">
+                    <span class="pillar-badge">Dimension 4</span>
+                    <h3>Kommunizieren</h3>
+                    <p>Ergebnisse verständlich und sicher weitergeben.</p>
+                    <div class="example"><strong>Schulungsfrage</strong>Vertrauliche Daten nur über freigegebene Kanäle teilen</div>
+                </div>
+            </div>
+
+            <div class="role-bar">
+                <div class="role-pill">
+                    <strong>Alle Mitarbeitenden</strong>
+                    <span>Grundverständnis in allen vier Dimensionen: datenbasierte Vorgänge beurteilen und bewerten können.</span>
+                </div>
+                <div class="role-pill">
+                    <strong>Fachrollen</strong>
+                    <span>Erweiterte Kompetenzen dort, wo im Arbeitsalltag regelmäßig mit Kennzahlen gearbeitet wird.</span>
+                </div>
+                <div class="role-pill">
+                    <strong>Datenexpert:innen</strong>
+                    <span>Detaillierte Kenntnisse für alle, die datenbasierte Verfahren selbst gestalten.</span>
+                </div>
+            </div>
+
+            <p class="src-note">Quellen: Clemens/Hicking (2020), S. 9 f.; Ludwig/Thiemann (2020), S. 436 f.</p>
+        </section>
+
+        <!-- SECTION 3: KI, Schulungen & Datenschutz (Dark) -->
+        <section id="sec-3" class="slide">
+            <div class="section-eyebrow">03 / Grundlagen</div>
+            <h2 class="section-title">KI, Pflichtschulungen & Datenschutz</h2>
+            <p class="section-subtitle">
+                Datenkompetenz ist die zentrale Voraussetzung, um KI im Unternehmen sinnvoll einzusetzen. Pflichtschulungen sollen sie sichern – und erzeugen dabei selbst wertvolle Daten.
+            </p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>1. KI-Kompetenz</h3>
+                    <p>Wer KI-Ergebnisse beurteilen will, braucht vor allem die Dimensionen <strong>Bewerten</strong> und <strong>Interpretieren</strong>.</p>
+                    <div class="law-compare">
+                        <div class="law-box"><strong>Art. 4 KI-VO (ab 02/2025)</strong>Ausreichendes Maß an KI-Kompetenz <em>sicherstellen</em></div>
+                        <div class="law-box"><strong>Seit 27.07.2026</strong>KI-Kompetenz der Beschäftigten <em>fördern</em></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>2. Pflichtschulungen</h3>
+                    <ul>
+                        <li><strong>Standard:</strong> E-Learning mit Multiple-Choice-Test für alle Mitarbeitenden.</li>
+                        <li><strong>Potenzial:</strong> Hohe Fehlerquoten zeigen, welche Themen nicht verstanden wurden.</li>
+                        <li><strong>Grenze:</strong> Bestanden heißt nicht automatisch kompetent.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>3. Datenschutz</h3>
+                    <ul>
+                        <li><strong>DSGVO:</strong> Einzelergebnisse von Beschäftigten sind personenbezogene Daten.</li>
+                        <li><strong>Lösung:</strong> Nur anonymisierte, zusammengefasste Werte – kleine Gruppen werden zusammengelegt.</li>
+                        <li><strong>Teil der Kompetenz:</strong> Datenschutz gehört selbst zum Kompetenzfeld „Daten bereitstellen“.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="src-note">Quellen: Clemens/Hicking (2020), S. 8, 10; Schäffer/Leyh (2024), S. 320; Verordnung (EU) 2024/1689 i. d. F. der Verordnung (EU) 2026/1744.</p>
+        </section>
+
+        <!-- SECTION 4: Vorgehen (Light) – interaktive Pipeline -->
+        <section id="sec-4" class="slide">
+            <div class="section-eyebrow">04 / Untersuchung</div>
+            <h2 class="section-title">Von den Schulungsdaten zur Aussage über Kompetenz</h2>
+            <p class="section-subtitle">
+                Quantitativ-deskriptive Auswertung der UWeb-Testergebnisse, ergänzt durch eine kurze anonyme Mitarbeiterbefragung mit 10 Fragen.
+            </p>
+
+            <div class="pipeline-wrapper">
+                <div class="pipeline-track" id="pipelineTrack">
+                    <div class="pipeline-line"></div>
+                    <div class="pipeline-packet" id="pipelinePacket"></div>
+
+                    <div class="pipe-node active" data-step="0">
+                        <div class="pipe-icon">1</div>
+                        <div class="pipe-title">Daten anfragen</div>
+                        <div class="pipe-sub">IT, anonymisiert</div>
+                    </div>
+                    <div class="pipe-node" data-step="1">
+                        <div class="pipe-icon">2</div>
+                        <div class="pipe-title">Zuordnen</div>
+                        <div class="pipe-sub">Frage → Dimension</div>
+                    </div>
+                    <div class="pipe-node" data-step="2">
+                        <div class="pipe-icon">3</div>
+                        <div class="pipe-title">Fehlerquoten</div>
+                        <div class="pipe-sub">pro Frage & Dimension</div>
+                    </div>
+                    <div class="pipe-node" data-step="3">
+                        <div class="pipe-icon">4</div>
+                        <div class="pipe-title">Gruppenvergleich</div>
+                        <div class="pipe-sub">Alter & Abteilung</div>
+                    </div>
+                    <div class="pipe-node" data-step="4">
+                        <div class="pipe-icon">5</div>
+                        <div class="pipe-title">Befragung</div>
+                        <div class="pipe-sub">Selbstbild vs. Wissen</div>
+                    </div>
+                </div>
+
+                <div class="pipeline-monitor">
+                    <div class="monitor-header">
+                        <div class="controls-group">
+                            <button class="btn-primary" id="pipeStartBtn">▶ Ablauf starten</button>
+                            <button class="btn-secondary" id="pipeNextBtn">Einzelschritt →</button>
+                            <button class="btn-secondary" id="pipeResetBtn">↺ Reset</button>
+                        </div>
+
+                        <div class="speed-control">
+                            <label for="pipeSpeed">Geschwindigkeit:</label>
+                            <input type="range" id="pipeSpeed" min="0.5" max="3" step="0.5" value="1">
+                            <span id="pipeSpeedLabel">1.0x</span>
+                        </div>
+                    </div>
+
+                    <div class="monitor-body">
+                        <div>
+                            <div class="monitor-step-title" id="monTitle"></div>
+                            <div class="monitor-step-desc" id="monDesc"></div>
+                        </div>
+                        <div class="monitor-pitfall" id="monPitfall"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Ergebnisse (Light) -->
+        <section id="sec-5" class="slide">
+            <div class="section-eyebrow">05 / Ergebnisse</div>
+            <h2 class="section-title">Wo liegen die Wissenslücken?</h2>
+            <p class="section-subtitle" id="resultSubtitle">
+                Fehlerquoten aus den UWeb-Schulungen, zugeordnet zu den vier Dimensionen und nach Altersgruppen.
+            </p>
+
+            <div class="grid-2">
+                <div class="result-card">
+                    <h3>Fehlerquote je Dimension</h3>
+                    <div class="result-sub">Anteil falscher Antworten an allen Antworten</div>
+                    <div id="barsDimension"></div>
+                </div>
+                <div class="result-card">
+                    <h3>Fehlerquote nach Altersgruppe</h3>
+                    <div class="result-sub">Alle Fragen · nur Gruppen ab ausreichender Größe</div>
+                    <div id="barsAge"></div>
+                </div>
+            </div>
+
+            <div class="pending-note" id="pendingNote">
+                <strong>Daten folgen:</strong> Die Werte werden eingetragen, sobald die anonymisierten Schulungsdaten der IT und die Ergebnisse der Befragung vorliegen.
+            </div>
+        </section>
+
+        <!-- SECTION 6: Praxis-Demos (Dark) -->
+        <section id="sec-6" class="slide">
+            <div class="section-eyebrow">06 / Praxis-Demos</div>
+            <h2 class="section-title">Zwei typische Denkfehler – live getestet</h2>
+            <p class="section-subtitle">
+                Beide Beispiele stammen aus dem Fragebogen der Untersuchung und zeigen, warum gerade das Interpretieren die anspruchsvollste Dimension ist.
+            </p>
+
+            <div class="grid-2">
+                <!-- DEMO A -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>Demo A: Zusammenhang ist nicht Ursache</h3>
+                        <p>Im Sommer steigen der Eisverkauf und die Zahl der Sonnenbrände gleichzeitig. Verursacht Eisessen Sonnenbrand?</p>
+                    </div>
+
+                    <div class="demo-canvas-box">
+                        <svg id="corrSvg" viewBox="0 0 360 155" width="100%" height="150">
+                            <line x1="35" y1="130" x2="340" y2="130" stroke="#334155" stroke-width="1.5"/>
+                            <line x1="35" y1="15" x2="35" y2="130" stroke="#334155" stroke-width="1.5"/>
+                            <text x="185" y="148" fill="#94a3b8" font-size="10" text-anchor="middle">Eisverkauf →</text>
+                            <text x="12" y="75" fill="#94a3b8" font-size="10" transform="rotate(-90 12 75)" text-anchor="middle">Sonnenbrände →</text>
+                            <line id="corrTrend" x1="45" y1="120" x2="330" y2="25" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4"/>
+                            <g id="corrPoints"></g>
+                        </svg>
+                    </div>
+
+                    <div class="demo-controls">
+                        <button class="toggle-btn" id="toggleConfounderBtn">🔍 Drittvariable „Wetter“ einblenden</button>
+                    </div>
+
+                    <div class="demo-insight" id="corrInsight"></div>
+                </div>
+
+                <!-- DEMO B -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <h3>Demo B: Eine KI-Antwort prüfen</h3>
+                        <p>Ein Chatbot nennt eine Statistik mit Quellenangabe. Übernehmen oder prüfen? <em>(fiktives Beispiel)</em></p>
+                    </div>
+
+                    <div class="demo-canvas-box">
+                        <div class="chat-bubble">
+                            <span class="chat-label">KI-Assistent</span>
+                            Laut einer aktuellen Studie nutzen bereits 87 % aller Beschäftigten in Deutschland täglich KI-Werkzeuge bei der Arbeit.
+                            <br><span class="chat-source" id="chatSource">Quelle: „Digital Work Report 2025“, Institut für Arbeitsforschung</span>
+                        </div>
+                        <div class="btn-row">
+                            <button class="toggle-btn" id="aiAcceptBtn">✓ Antwort übernehmen</button>
+                            <button class="toggle-btn" id="aiCheckBtn">🔍 Quelle prüfen</button>
+                        </div>
+                    </div>
+
+                    <div class="demo-insight" id="aiInsight">
+                        <strong>Was würdest du tun?</strong> Entscheide dich für eine der beiden Optionen.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: Empfehlungen & Quiz (Light) -->
+        <section id="sec-7" class="slide">
+            <div class="section-eyebrow">07 / Handlungsempfehlungen & Lerncheck</div>
+            <h2 class="section-title">Was Unternehmen daraus lernen können</h2>
+            <p class="section-subtitle">
+                Nicht alle müssen Datenexpert:innen werden – aber alle brauchen ein verlässliches Grundniveau, um Daten und KI-Ergebnisse vor einer Entscheidung kritisch zu prüfen.
+            </p>
+
+            <div class="compact-usecases five">
+                <div class="usecase-mini">
+                    <span class="rec-num">1</span>
+                    <h4>Zielgruppengerecht</h4>
+                    <p>Basismodul für alle, vertiefende Module je nach Vorwissen und Tätigkeit.</p>
+                </div>
+                <div class="usecase-mini">
+                    <span class="rec-num">2</span>
+                    <h4>Praxisnah</h4>
+                    <p>Fallbeispiele aus dem Arbeitsalltag statt nur Multiple Choice.</p>
+                </div>
+                <div class="usecase-mini">
+                    <span class="rec-num">3</span>
+                    <h4>KI-Modul</h4>
+                    <p>Erklären, wie KI Antworten erzeugt und warum man sie prüfen muss.</p>
+                </div>
+                <div class="usecase-mini">
+                    <span class="rec-num">4</span>
+                    <h4>Voneinander lernen</h4>
+                    <p>Tandems aus Mitarbeitenden mit unterschiedlicher Erfahrung.</p>
+                </div>
+                <div class="usecase-mini">
+                    <span class="rec-num">5</span>
+                    <h4>Daten nutzen</h4>
+                    <p>Anonymisierte Fehlerquoten regelmäßig in einem einfachen Dashboard auswerten.</p>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3>Schnell-Check für das Publikum (2 Fragen aus der Befragung)</h3>
+                    <button class="btn-secondary" id="resetQuizBtn" style="padding:0.35rem 0.75rem; font-size:0.78rem;">Quiz zurücksetzen</button>
+                </div>
+
+                <div class="quiz-grid">
+                    <div class="quiz-q-box" id="quizQ1">
+                        <div class="quiz-q-title">1. Eine E-Mail mit dem Logo deiner Bank fordert dich auf, deine Zugangsdaten über einen Link zu bestätigen. Was prüfst du zuerst?</div>
+                        <div class="quiz-options">
+                            <button class="quiz-opt" data-correct="false">Das Logo und die Farben</button>
+                            <button class="quiz-opt" data-correct="true">Die tatsächliche Absenderadresse und das Linkziel</button>
+                            <button class="quiz-opt" data-correct="false">Ob die E-Mail höflich formuliert ist</button>
+                        </div>
+                        <div class="quiz-feedback" id="fbQ1"></div>
+                    </div>
+
+                    <div class="quiz-q-box" id="quizQ2">
+                        <div class="quiz-q-title">2. In einer Kundenliste stehen mehrere Kunden doppelt. Was passiert, wenn du trotzdem die Summe der Umsätze bildest?</div>
+                        <div class="quiz-options">
+                            <button class="quiz-opt" data-correct="false">Nichts, Excel erkennt Dubletten automatisch</button>
+                            <button class="quiz-opt" data-correct="true">Die Summe wird zu hoch ausgewiesen</button>
+                            <button class="quiz-opt" data-correct="false">Die Summe wird zu niedrig ausgewiesen</button>
+                        </div>
+                        <div class="quiz-feedback" id="fbQ2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           ERGEBNISSE HIER EINTRAGEN
+           Sobald die Daten da sind: null durch die Fehlerquote in Prozent ersetzen,
+           z. B. { label: "Finden & bewerten", value: 18 }
+           ========================================================= */
+        const RESULTS = {
+            dimensions: [
+                { label: "1. Finden & bewerten", value: null },
+                { label: "2. Analysieren",       value: null },
+                { label: "3. Interpretieren",    value: null },
+                { label: "4. Kommunizieren",     value: null }
+            ],
+            ageGroups: [
+                { label: "unter 30 Jahre",     value: null },
+                { label: "30 bis 44 Jahre",    value: null },
+                { label: "45 bis 54 Jahre",    value: null },
+                { label: "55 Jahre und älter", value: null }
+            ],
+            // Kernaussage für die Folie, z. B. "Die meisten Fehler entstehen beim Interpretieren."
+            headline: null
+        };
+
+        /* =========================================================
+           1. NAVIGATION & THEME SWITCHING
+           ========================================================= */
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const slides = document.querySelectorAll('.slide');
+        let currentIndex = 0;
+
+        function activateSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+            currentIndex = index;
+            navButtons.forEach((btn, i) => btn.classList.toggle('active', i === index));
+            slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+            const theme = navButtons[index].getAttribute('data-theme');
+            document.body.classList.remove('theme-dark', 'theme-light');
+            document.body.classList.add(`theme-${theme}`);
+            if (slides[index].id === 'sec-5') animateBars();
+        }
+
+        navButtons.forEach((btn, idx) => btn.addEventListener('click', () => activateSlide(idx)));
+
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                activateSlide((currentIndex + 1) % slides.length);
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                activateSlide((currentIndex - 1 + slides.length) % slides.length);
+            }
+        });
+
+        /* =========================================================
+           2. ABLAUF DER UNTERSUCHUNG (Pipeline)
+           ========================================================= */
+        const pipelineSteps = [
+            {
+                title: "Schritt 1: Daten bei der IT anfragen",
+                desc: "Angefragt werden ausschließlich anonymisierte, zusammengefasste Testergebnisse der UWeb-Schulungen: Fehlerquote pro Frage, Teilnehmerzahl und – wenn möglich – Werte nach Abteilung oder Altersgruppe.",
+                pitfall: "<strong>Achtung Datenschutz:</strong> Einzelergebnisse von Beschäftigten sind personenbezogene Daten. Namen oder Personalnummern werden deshalb gar nicht erst angefragt."
+            },
+            {
+                title: "Schritt 2: Jede Testfrage einer Dimension zuordnen",
+                desc: "Jede Frage wird einer der vier Dimensionen zugeordnet – zum Beispiel die Phishing-Frage zu „Finden & bewerten“. Rein rechtliche Wissensfragen werden gesondert ausgewiesen.",
+                pitfall: "<strong>Typischer Fallstrick:</strong> Manche Fragen passen zu mehreren Dimensionen. Die Zuordnung muss deshalb vorher klar festgelegt und begründet werden."
+            },
+            {
+                title: "Schritt 3: Fehlerquoten berechnen",
+                desc: "Für jede Frage und jede Dimension wird der Anteil falscher Antworten an allen abgegebenen Antworten berechnet. So wird sichtbar, wo die meisten Fehler entstehen.",
+                pitfall: "<strong>Typischer Fallstrick:</strong> Eine niedrige Fehlerquote heißt nicht automatisch Kompetenz – Antworten können geraten oder Tests wiederholt worden sein."
+            },
+            {
+                title: "Schritt 4: Gruppen vergleichen",
+                desc: "Sofern die Daten es zulassen, werden die Fehlerquoten zwischen Altersgruppen und Abteilungen verglichen.",
+                pitfall: "<strong>Achtung:</strong> Sehr kleine Gruppen werden zusammengefasst, damit niemand identifizierbar ist. Unterschiede zeigen Schulungsbedarf – nicht mangelnde Fähigkeit einzelner Gruppen."
+            },
+            {
+                title: "Schritt 5: Mit der Befragung abgleichen",
+                desc: "Eine kurze anonyme Befragung (10 Fragen) erfasst, wie Mitarbeitende ihre eigene Datenkompetenz einschätzen und wie sie mit KI umgehen – und prüft das Wissen mit je einer Frage pro Dimension.",
+                pitfall: "<strong>Warum wichtig:</strong> Wer seine Fähigkeiten überschätzt, übernimmt Daten und KI-Ergebnisse eher ungeprüft. Der Abgleich macht diese Lücke sichtbar."
+            }
+        ];
+
+        const pipeNodes = document.querySelectorAll('.pipe-node');
+        const pipePacket = document.getElementById('pipelinePacket');
+        const pipeStartBtn = document.getElementById('pipeStartBtn');
+        const pipeNextBtn = document.getElementById('pipeNextBtn');
+        const pipeResetBtn = document.getElementById('pipeResetBtn');
+        const pipeSpeedSlider = document.getElementById('pipeSpeed');
+        const pipeSpeedLabel = document.getElementById('pipeSpeedLabel');
+        const monTitle = document.getElementById('monTitle');
+        const monDesc = document.getElementById('monDesc');
+        const monPitfall = document.getElementById('monPitfall');
+
+        let currentPipeStep = 0;
+        let pipeTimer = null;
+        let isPipeRunning = false;
+
+        function getSpeedMultiplier() {
+            return parseFloat(pipeSpeedSlider.value) || 1;
+        }
+
+        pipeSpeedSlider.addEventListener('input', () => {
+            pipeSpeedLabel.textContent = getSpeedMultiplier().toFixed(1) + 'x';
+        });
+
+        function renderPipeStep(stepIdx, animatePacket = true) {
+            currentPipeStep = stepIdx;
+            pipeNodes.forEach((node, idx) => {
+                node.classList.remove('active', 'done');
+                if (idx < stepIdx) node.classList.add('done');
+                if (idx === stepIdx) node.classList.add('active');
+            });
+            const targetLeft = 10 + stepIdx * 20;
+            const durationSec = (0.55 / getSpeedMultiplier()).toFixed(2);
+            pipePacket.style.opacity = '1';
+            pipePacket.style.transition = animatePacket ? `left ${durationSec}s ease-in-out` : 'none';
+            pipePacket.style.left = `${targetLeft}%`;
+            const data = pipelineSteps[stepIdx];
+            monTitle.textContent = data.title;
+            monDesc.innerHTML = data.desc;
+            monPitfall.innerHTML = data.pitfall;
+        }
+
+        function stopPipeAuto() {
+            isPipeRunning = false;
+            clearTimeout(pipeTimer);
+            pipeStartBtn.textContent = '▶ Ablauf starten';
+        }
+
+        function runPipeLoop() {
+            if (!isPipeRunning) return;
+            const delayMs = 2600 / getSpeedMultiplier();
+            pipeTimer = setTimeout(() => {
+                if (!isPipeRunning) return;
+                if (currentPipeStep < pipelineSteps.length - 1) {
+                    renderPipeStep(currentPipeStep + 1, true);
+                    runPipeLoop();
+                } else {
+                    stopPipeAuto();
+                }
+            }, delayMs);
+        }
+
+        pipeStartBtn.addEventListener('click', () => {
+            if (isPipeRunning) { stopPipeAuto(); return; }
+            if (currentPipeStep >= pipelineSteps.length - 1) renderPipeStep(0, false);
+            isPipeRunning = true;
+            pipeStartBtn.textContent = '⏸ Pausieren';
+            runPipeLoop();
+        });
+
+        pipeNextBtn.addEventListener('click', () => {
+            stopPipeAuto();
+            renderPipeStep((currentPipeStep + 1) % pipelineSteps.length, true);
+        });
+
+        pipeResetBtn.addEventListener('click', () => {
+            stopPipeAuto();
+            renderPipeStep(0, false);
+        });
+
+        pipeNodes.forEach((node, idx) => {
+            node.addEventListener('click', () => {
+                stopPipeAuto();
+                renderPipeStep(idx, true);
+            });
+        });
+
+        renderPipeStep(0, false);
+
+        /* =========================================================
+           3. ERGEBNISSE (Balken)
+           ========================================================= */
+        function buildBars(containerId, rows) {
+            const box = document.getElementById(containerId);
+            box.innerHTML = '';
+            rows.forEach(r => {
+                const row = document.createElement('div');
+                row.className = 'bar-row';
+                const hasValue = typeof r.value === 'number';
+                row.innerHTML =
+                    `<span>${r.label}</span>` +
+                    `<div class="bar-track"><div class="bar-fill" data-value="${hasValue ? r.value : 0}"></div></div>` +
+                    `<span class="bar-value ${hasValue ? '' : 'pending'}">${hasValue ? r.value.toLocaleString('de-DE') + ' %' : 'folgt'}</span>`;
+                box.appendChild(row);
+            });
+        }
+
+        function animateBars() {
+            const all = [...RESULTS.dimensions, ...RESULTS.ageGroups].map(r => r.value).filter(v => typeof v === 'number');
+            const max = all.length ? Math.max(...all) * 1.15 : 100;
+            document.querySelectorAll('.bar-fill').forEach(bar => {
+                bar.style.width = '0';
+                const v = parseFloat(bar.dataset.value) || 0;
+                requestAnimationFrame(() => {
+                    setTimeout(() => { bar.style.width = (max ? (v / max) * 100 : 0) + '%'; }, 60);
+                });
+            });
+        }
+
+        buildBars('barsDimension', RESULTS.dimensions);
+        buildBars('barsAge', RESULTS.ageGroups);
+
+        const hasAnyResult = [...RESULTS.dimensions, ...RESULTS.ageGroups].some(r => typeof r.value === 'number');
+        if (hasAnyResult) {
+            document.getElementById('pendingNote').style.display = 'none';
+        }
+        if (RESULTS.headline) {
+            document.getElementById('resultSubtitle').textContent = RESULTS.headline;
+        }
+
+        /* =========================================================
+           4. DEMO A: ZUSAMMENHANG IST NICHT URSACHE
+           ========================================================= */
+        const corrData = [
+            { x: 65,  y: 115, temp: '12°C', hot: false },
+            { x: 90,  y: 108, temp: '15°C', hot: false },
+            { x: 115, y: 98,  temp: '17°C', hot: false },
+            { x: 145, y: 92,  temp: '19°C', hot: false },
+            { x: 185, y: 74,  temp: '24°C', hot: true },
+            { x: 225, y: 62,  temp: '27°C', hot: true },
+            { x: 260, y: 48,  temp: '30°C', hot: true },
+            { x: 295, y: 36,  temp: '33°C', hot: true },
+            { x: 320, y: 26,  temp: '35°C', hot: true }
+        ];
+
+        const corrPointsGroup = document.getElementById('corrPoints');
+        const toggleConfounderBtn = document.getElementById('toggleConfounderBtn');
+        const corrInsight = document.getElementById('corrInsight');
+        let showConfounder = false;
+
+        const corrTextRaw = '<strong>Ohne Kontext:</strong> Scheinbar ein klarer Zusammenhang. Wer nicht weiter fragt, könnte schließen: Weniger Eis bedeutet weniger Sonnenbrand.';
+        const corrTextSolved = '<strong>Aufgeklärt:</strong> Sonnige, heiße Tage (orange) treiben <em>sowohl</em> den Eisverkauf <em>als auch</em> die Sonnenbrände. Zwischen beiden besteht kein Ursache-Wirkungs-Zusammenhang. Genau das ist Dimension 3: Interpretieren.';
+
+        function renderCorrChart() {
+            corrPointsGroup.innerHTML = '';
+            corrData.forEach(pt => {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', pt.x);
+                circle.setAttribute('cy', pt.y);
+                circle.setAttribute('r', showConfounder ? '6.5' : '5.5');
+                circle.setAttribute('fill', !showConfounder ? '#60a5fa' : (pt.hot ? '#f97316' : '#38bdf8'));
+                corrPointsGroup.appendChild(circle);
+                if (showConfounder) {
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', pt.x);
+                    label.setAttribute('y', pt.y - 10);
+                    label.setAttribute('fill', pt.hot ? '#fdba74' : '#bae6fd');
+                    label.setAttribute('font-size', '9.5');
+                    label.setAttribute('text-anchor', 'middle');
+                    label.textContent = pt.temp;
+                    corrPointsGroup.appendChild(label);
+                }
+            });
+        }
+
+        toggleConfounderBtn.addEventListener('click', () => {
+            showConfounder = !showConfounder;
+            toggleConfounderBtn.classList.toggle('active', showConfounder);
+            toggleConfounderBtn.textContent = showConfounder
+                ? '✓ Drittvariable „Wetter“ aktiv'
+                : '🔍 Drittvariable „Wetter“ einblenden';
+            corrInsight.innerHTML = showConfounder ? corrTextSolved : corrTextRaw;
+            renderCorrChart();
+        });
+
+        corrInsight.innerHTML = corrTextRaw;
+        renderCorrChart();
+
+        /* =========================================================
+           5. DEMO B: KI-ANTWORT PRÜFEN
+           ========================================================= */
+        const aiAcceptBtn = document.getElementById('aiAcceptBtn');
+        const aiCheckBtn = document.getElementById('aiCheckBtn');
+        const aiInsight = document.getElementById('aiInsight');
+        const chatSource = document.getElementById('chatSource');
+
+        aiAcceptBtn.addEventListener('click', () => {
+            aiAcceptBtn.classList.add('active', 'warn');
+            aiCheckBtn.classList.remove('active');
+            chatSource.classList.remove('flagged');
+            aiInsight.innerHTML = '<strong>Riskant:</strong> Die Zahl klingt plausibel und hat sogar eine Quelle – trotzdem wurde nichts geprüft. Landet sie so in einer Präsentation, wird ein möglicher Fehler einfach weitergegeben.';
+        });
+
+        aiCheckBtn.addEventListener('click', () => {
+            aiCheckBtn.classList.add('active');
+            aiAcceptBtn.classList.remove('active', 'warn');
+            chatSource.classList.add('flagged');
+            aiInsight.innerHTML = '<strong>Richtig geprüft:</strong> In diesem Beispiel lässt sich die genannte Studie nicht finden. KI-Systeme können plausible, aber erfundene Quellen erzeugen – deshalb gehört das Prüfen (Dimension 1 und 3) zur KI-Kompetenz.';
+        });
+
+        /* =========================================================
+           6. QUIZ
+           ========================================================= */
+        function setupQuizQuestion(boxId, feedbackId, explanationCorrect, explanationWrong) {
+            const box = document.getElementById(boxId);
+            const fb = document.getElementById(feedbackId);
+            const buttons = box.querySelectorAll('.quiz-opt');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const isCorrect = btn.getAttribute('data-correct') === 'true';
+                    buttons.forEach(b => {
+                        b.disabled = true;
+                        if (b.getAttribute('data-correct') === 'true') b.classList.add('correct');
+                    });
+                    if (isCorrect) {
+                        fb.style.color = '#15803d';
+                        fb.textContent = '✓ Richtig! ' + explanationCorrect;
+                    } else {
+                        btn.classList.add('wrong');
+                        fb.style.color = '#b91c1c';
+                        fb.textContent = '✕ Nicht ganz. ' + explanationWrong;
+                    }
+                });
+            });
+        }
+
+        setupQuizQuestion('quizQ1', 'fbQ1',
+            'Logo und Farben lassen sich leicht fälschen – entscheidend sind Absender und Linkziel (Dimension 1: Finden & bewerten).',
+            'Logo und Farben lassen sich leicht fälschen. Entscheidend sind die echte Absenderadresse und das Linkziel.');
+
+        setupQuizQuestion('quizQ2', 'fbQ2',
+            'Doppelte Einträge werden mitgezählt und blähen die Summe auf (Dimension 2: Analysieren).',
+            'Excel erkennt Dubletten nicht von selbst. Doppelte Einträge werden mitgezählt, die Summe wird zu hoch.');
+
+        document.getElementById('resetQuizBtn').addEventListener('click', () => {
+            document.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'wrong');
+            });
+            document.getElementById('fbQ1').textContent = '';
+            document.getElementById('fbQ2').textContent = '';
+        });
+    </script>
+</body>
+</html>
